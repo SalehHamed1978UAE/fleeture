@@ -1,0 +1,114 @@
+name: Premisia
+slug: premisia
+repo: ~/premisia
+branch: main
+description: >
+  AI-powered strategic consulting platform. Two AI consultants
+  (Strategic + Marketing) embedded with 16 framework executors
+  across 6 strategic journeys. Users describe a business challenge,
+  answer guided questions, receive a complete executable program
+  (EPM) with initiatives, tasks, owners, dependencies, timelines.
+  React 18 + Express + Drizzle ORM + Neon Postgres + multi-AI
+  (Anthropic/OpenAI/Gemini). Currently deployed on Replit.
+
+tech_stack:
+  frontend: React 18, Wouter, TanStack Query, Shadcn/ui (Radix + Tailwind), Recharts, ReactFlow, Framer Motion
+  backend: Express.js, Drizzle ORM, @neondatabase/serverless (Postgres), Passport.js + OIDC
+  ai: "@anthropic-ai/sdk, openai, @google/genai (multi-provider with fallback)"
+  export: archiver (ZIP), docx, puppeteer (PDF), xlsx, marked
+  other: neo4j-driver (knowledge graph), zod, ws (WebSocket), js-yaml
+
+entry_point: server/index.ts
+dev_command: npm run dev
+port: 5000
+
+objectives:
+  - Ship integration with project management tools (Monday.com, Asana, Smartsheet) so EPM output is actionable
+  - Improve framework executor reliability and output quality across all 16 executors
+  - Build the self-evolving layer (Golden Records, simulation/evaluation, Knowledge Graph Insight Engine)
+  - Harden auth, security, and multi-tenant isolation for commercial launch
+  - Landing page and onboarding flow for paying customers
+
+crew_size: 4
+crew:
+  - name: Agent-1
+    role: Strategic Engine Specialist
+    owns: server/routes/strategic-consultant-v2.ts, server/workers/, server/services/framework-executors/, shared/journeys/
+    shared: shared/schema.ts, server/services/ai-provider.ts
+    reads: client/src/pages/strategic-consultant/
+    tools: [typescript, express, anthropic-sdk, drizzle-orm]
+    context: >
+      Owns the 16 framework executors, 6 strategic journeys, the journey
+      orchestrator, understanding/classification workers, and the bridge
+      logic between frameworks. Knows the cognitive sequences
+      (e.g. POSITIONING → PESTLE → PORTER'S → SWOT → DECISIONS → EPM).
+      Also owns the EPM program generator and WBS builder output.
+
+  - name: Agent-2
+    role: Frontend & UX Specialist
+    owns: client/src/pages/, client/src/components/, client/src/hooks/, client/src/lib/
+    shared: shared/schema.ts
+    reads: server/routes/
+    tools: [typescript, react, tailwindcss, shadcn-ui, recharts, reactflow, framer-motion]
+    context: >
+      Owns all React pages (InputPage, ClassificationPage, JourneyPage,
+      DashboardPage, EPM views), components (Shadcn/ui based), hooks
+      (TanStack Query), and routing (Wouter). Responsible for the
+      landing page, onboarding flow, and data visualization
+      (Recharts for KPIs, ReactFlow for dependency graphs).
+
+  - name: Agent-3
+    role: Backend & Integration Specialist
+    owns: server/routes/, server/services/, server/middleware/, server/index.ts
+    shared: shared/schema.ts
+    reads: client/src/hooks/
+    tools: [typescript, express, drizzle-orm, neon-serverless, passport, zod]
+    context: >
+      Owns API routes, auth (Passport + OIDC), database schema and
+      migrations (Drizzle + Neon), background job dispatcher, session
+      management, encryption, export pipeline (DOCX/PDF/XLSX/ZIP).
+      Responsible for PM tool integrations (Monday.com, Asana, Smartsheet
+      APIs) and multi-tenant data isolation for commercial launch.
+
+  - name: Agent-4
+    role: Quality & DevOps Specialist
+    owns: tests/, scripts/, .github/, deployment/
+    shared: shared/schema.ts
+    reads: server/, client/
+    tools: [typescript, vitest, playwright, docker]
+    context: >
+      Owns test suites (unit, integration, e2e), CI/CD pipeline,
+      deployment config, environment management, and security hardening.
+      Responsible for framework executor regression tests (synthetic
+      scenarios), API contract tests, and the Golden Records
+      simulation/evaluation layer.
+
+coordination:
+  model_lead: opus
+  model_crew: sonnet
+  max_parallel: 3
+
+bootstrap: |
+  You are working on Premisia — an AI-powered strategic consulting platform.
+
+  CRITICAL FILES TO READ FIRST:
+  - shared/schema.ts (ALL database tables, the single source of truth)
+  - server/index.ts (entry point, startup flow, DI container)
+  - server/routes/strategic-consultant-v2.ts (main strategic engine routes)
+
+  KEY ARCHITECTURE:
+  - 16 framework executors registered at startup in server/index.ts
+  - 6 strategic journeys defined in shared/journeys/ as YAML configs
+  - Multi-AI provider with fallback chain: Anthropic → OpenAI → Gemini
+  - Background job dispatcher polls every 15 seconds
+  - All data encrypted at rest (ENCRYPTION_KEY env var)
+  - Drizzle ORM with drizzle-kit push (no migration files)
+
+  DATA FLOW:
+  User input → Understanding Worker (AI classification) → Entity extraction
+  → Journey selection → Framework executor chain → Strategic decisions
+  → EPM program generation (WBS → tasks → dependencies → timeline)
+
+  NEVER modify shared/schema.ts without coordinating through the Lead.
+  NEVER change the framework executor registration order in server/index.ts.
+  NEVER hardcode API keys — always use env vars through the AI provider service.

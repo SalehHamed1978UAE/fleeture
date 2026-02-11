@@ -1,0 +1,28 @@
+{
+  "name": "fleeture",
+  "version": "0.2.0",
+  "description": "Multi-agent orchestration with structured communication harness, DAG execution, and War Room dashboard",
+  "type": "module",
+  "bin": {
+    "fleeture": "./src/cli/index.js"
+  },
+  "scripts": {
+    "test": "node --test src/test/harness.test.js src/test/integration.test.js src/test/dashboard.test.js",
+    "test:unit": "node --test src/test/harness.test.js",
+    "test:integration": "node --test src/test/integration.test.js",
+    "test:dashboard": "node --test src/test/dashboard.test.js",
+    "build:dashboard-ui": "node scripts/build-command-center.mjs",
+    "dashboard": "npm run build:dashboard-ui && node src/dashboard/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.74.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

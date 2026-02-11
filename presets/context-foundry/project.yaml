@@ -1,0 +1,63 @@
+name: Context Foundry
+slug: context-foundry
+repo: ~/projects/context-foundry
+branch: main
+description: >
+  Organizational object permanence for AI. A knowledge graph system
+  that refuses to hallucinate and admits uncertainty. Tri-memory
+  architecture (semantic, episodic, symbolic). TypeScript, Neo4j.
+  Won A/B eval 12-3 vs GraphRAG. Chunking improved 12→55 entities.
+
+objectives:
+  - Ship REST API for graph queries (read + write endpoints)
+  - Build browser demo with real document ingestion
+  - Harden relationship wiring for edge cases with nested entities
+  - Write deployment guide and onboarding docs
+
+models:
+  lead: claude-opus-4-6
+  crew_default: claude-sonnet-4-5
+  overrides:
+    Agent-1: claude-opus-4-6
+
+crew:
+  - name: Agent-1
+    role: Graph Engine & Chunking Specialist
+    owns: [src/graph/, src/chunker/, src/memory/]
+  - name: Agent-2
+    role: API & Integration Developer
+    owns: [src/api/, src/routes/, src/middleware/]
+  - name: Agent-3
+    role: Frontend & Demo Builder
+    owns: [src/ui/, public/, src/components/]
+  - name: Agent-4
+    role: Testing & Quality
+    owns: [tests/, scripts/, src/fixtures/]
+
+coordination:
+  direct_channels:
+    - agents: [Agent-1, Agent-2]
+      scope: type definitions in src/types/
+    - agents: [Agent-2, Agent-3]
+      scope: API contract and response formats
+  all_other: through_lead
+
+bootstrap: |
+  You are working on Context Foundry — an organizational object
+  permanence system for AI that refuses to hallucinate.
+  
+  Read ARCHITECTURE.md first. The codebase is TypeScript with Neo4j.
+  
+  Key context:
+  - Tri-memory architecture: semantic, episodic, symbolic
+  - Two coexisting schemas: IT Ops (for evaluation) and Core Foundation (for real documents)
+  - Chunking pipeline: improved from 12→55 entities (DO NOT regress this)
+  - A/B evaluation vs GraphRAG: CF won 12-3 (results are final, do not re-run)
+  - Relationship wiring has known edge cases with nested entities
+  
+  NEVER modify files outside your assigned directories without
+  coordinating through the Lead first.
+  
+  Follow the communication protocol exactly — messages that
+  don't conform will be rejected by the harness.
+  Check your inbox for tasks from the Lead.

@@ -8912,7 +8912,7 @@
                   opacity: canSend ? 1 : 0.5,
                   cursor: canSend ? "pointer" : "not-allowed"
                 },
-                onClick: sendMessage,
+                onClick: () => sendMessage(),
                 disabled: !canSend,
                 children: selectedChoiceCount > 0 && !input.trim() ? "Send Selected" : "Send"
               }
